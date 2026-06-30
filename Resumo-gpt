@@ -1,0 +1,161 @@
+# Resumo da Conversa – Desenvolvimento de Hard Skills .NET e Projeto TaskFlow
+
+## Objetivo Inicial
+
+A conversa começou com o objetivo de identificar as **hard skills mais exigidas para desenvolvedores .NET** no mercado de trabalho. A partir dessa análise, foi discutido quais tipos de projetos costumam aparecer em processos seletivos para vagas de desenvolvedor backend.
+
+Concluiu-se que o projeto mais comum encontrado em entrevistas e portfólios é uma **API REST**, normalmente contendo:
+
+* ASP.NET Core Web API
+* CRUD completo
+* Entity Framework Core
+* SQL Server ou PostgreSQL
+* Swagger
+* Validação de dados
+* Organização em camadas (Controllers, Services e Repositories)
+
+---
+
+## Desenvolvimento do Projeto TaskFlow
+
+Com base nessa conclusão, foi proposta a criação de um pequeno projeto chamado **TaskFlow**, com o objetivo de reproduzir uma aplicação semelhante às utilizadas em processos seletivos.
+
+Inicialmente foi planejada uma arquitetura simples contendo:
+
+* Controllers
+* Models
+* DTOs
+* Data (DbContext)
+* Repositories
+* Services
+
+A aplicação teria um CRUD de tarefas (Tasks), persistência com Entity Framework Core e documentação automática utilizando Swagger.
+
+---
+
+## Automação da Criação do Projeto
+
+Ao invés de criar cada arquivo manualmente, optou-se por automatizar toda a criação do projeto através de **scripts Bash**, utilizando comandos `cat <<EOF` para gerar automaticamente os arquivos `.cs`, `.json` e demais componentes necessários.
+
+Durante esse processo foram elaborados diversos scripts responsáveis por:
+
+* Criar a estrutura de diretórios.
+* Gerar arquivos C# automaticamente.
+* Configurar o Entity Framework Core.
+* Configurar Swagger.
+* Configurar autenticação JWT.
+* Configurar Docker.
+
+---
+
+## Problemas Encontrados
+
+Durante a evolução do projeto surgiram diversos problemas típicos de desenvolvimento:
+
+* Pacotes do Entity Framework Core ausentes.
+* DbContext não sendo localizado pelo `dotnet ef`.
+* Namespace incorreto.
+* Falta do `DbSet<TaskItem>`.
+* Erros envolvendo BCrypt.
+* Controllers duplicados.
+* Problemas na configuração do Swagger.
+* Redirecionamento HTTPS incorreto.
+* Erros de compilação decorrentes da sobrescrita de arquivos.
+
+Esses problemas foram sendo resolvidos ao longo da conversa por meio de ajustes na estrutura do projeto e na configuração do ASP.NET Core.
+
+---
+
+## Configuração do Swagger
+
+Após algumas tentativas utilizando HTTPS, verificou-se que a aplicação estava sendo executada apenas via HTTP.
+
+Foi identificado que o endereço correto para acessar a documentação era:
+
+```text
+http://localhost:5070/swagger/index.html
+```
+
+Com isso o Swagger voltou a funcionar corretamente.
+
+---
+
+## Evolução para uma Arquitetura Mais Completa
+
+Após estabilizar o projeto, novas funcionalidades foram adicionadas:
+
+* JWT Authentication.
+* Login.
+* Hash de senha utilizando BCrypt.
+* Repository Pattern.
+* Service Layer.
+* Dockerfile.
+* Docker Compose.
+* README profissional.
+
+Também foram discutidas melhorias como:
+
+* Refresh Token.
+* Clean Architecture.
+* Docker para produção.
+* CI/CD.
+* Testes automatizados.
+
+---
+
+## Surgimento da Ideia do DotNet Project Wizard
+
+Percebeu-se que grande parte do trabalho consistia em repetir comandos para criar novos projetos .NET.
+
+A partir dessa observação surgiu a proposta de criar um **gerador automático de projetos**, denominado inicialmente **DotNet Project Wizard**.
+
+A ideia seria permitir que um único comando gerasse automaticamente uma Web API pronta para desenvolvimento.
+
+---
+
+## Definição da Versão Lite
+
+Para evitar um projeto muito grande logo no início, foi decidido criar primeiro uma versão simplificada denominada **DotNet Project Wizard Lite**.
+
+Essa versão teria como objetivo gerar automaticamente:
+
+* Solution.
+* Projeto ASP.NET Core.
+* Entity Framework Core.
+* SQL Server.
+* JWT.
+* Swagger.
+* CRUD de Tasks.
+* Repository Pattern.
+* Service Layer.
+* Docker.
+* README.
+* Build automático.
+
+---
+
+## Implementação do Wizard Lite
+
+Devido ao limite de tamanho das respostas, o script foi dividido em oito partes.
+
+Cada parte correspondia a uma etapa da criação automática do projeto:
+
+1. Criação da solução e instalação dos pacotes.
+2. Models, DTOs e DbContext.
+3. Repositories e Services.
+4. JWT, AuthService e AuthController.
+5. Program.cs e configurações.
+6. CRUD de Tasks.
+7. Docker, README e Gitignore.
+8. Restore, Build e finalização.
+
+Quando reunidas, essas partes formam um único script Bash chamado `wizard-lite.sh`, responsável por gerar automaticamente uma API ASP.NET Core pronta para desenvolvimento.
+
+---
+
+## Resultado da Conversa
+
+Ao final da conversa foram alcançados dois resultados principais:
+
+1. A construção do projeto **TaskFlow**, utilizado como exemplo prático de uma API REST moderna em .NET.
+2. A concepção e implementação inicial do **DotNet Project Wizard Lite**, um gerador automatizado de projetos ASP.NET Core que servirá como base para uma futura versão completa (**DotNet Project Wizard Full**) com recursos mais avançados voltados ao desenvolvimento corporativo.
