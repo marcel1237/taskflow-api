@@ -1,0 +1,147 @@
+# Documentação do Projeto – DotNet Project Wizard Lite
+
+## Objetivo
+
+Durante esta conversa foi concebido e iniciado o desenvolvimento do **DotNet Project Wizard Lite**, um gerador de projetos ASP.NET Core desenvolvido em Bash com foco em automatizar a criação de uma API REST pronta para uso. A proposta surgiu após a construção manual de uma API chamada **TaskFlow**, quando foi identificado que a repetição de comandos e criação de arquivos poderia ser automatizada.
+
+## Motivação
+
+O objetivo principal do projeto é permitir que, por meio de um único comando (`./wizard-lite.sh`), seja possível gerar automaticamente uma solução .NET contendo uma Web API configurada com as principais tecnologias utilizadas pelo mercado, reduzindo o tempo gasto na criação de novos projetos.
+
+## Escopo da versão Lite
+
+Foi definida uma versão inicial (MVP) com foco em simplicidade e facilidade de manutenção, deixando recursos mais avançados para uma futura versão Full.
+
+O gerador cria automaticamente:
+
+* Solution (.sln)
+* Projeto ASP.NET Core Web API (.NET 10)
+* Entity Framework Core
+* SQL Server
+* Swagger / OpenAPI
+* Autenticação JWT
+* Hash de senha com BCrypt
+* Estrutura em camadas (Controllers, Services, Repositories, Models, DTOs e Data)
+* CRUD de exemplo para Tasks
+* Dockerfile
+* Docker Compose
+* README.md
+* .gitignore
+* Execução de `dotnet restore` e `dotnet build`
+
+## Estrutura do projeto gerado
+
+```text
+TaskFlow/
+│
+├── src/
+│   └── TaskFlow.Api/
+│       ├── Controllers/
+│       ├── Data/
+│       ├── DTOs/
+│       ├── Models/
+│       ├── Repositories/
+│       ├── Services/
+│       ├── Dockerfile
+│       ├── docker-compose.yml
+│       ├── Program.cs
+│       ├── appsettings.json
+│       └── TaskFlow.Api.csproj
+│
+├── README.md
+└── .gitignore
+```
+
+## Funcionalidades implementadas
+
+### Models
+
+* User
+* TaskItem
+
+### DTOs
+
+* LoginDto
+* TaskDto
+
+### Data
+
+* AppDbContext
+
+### Repository Pattern
+
+* ITaskRepository
+* TaskRepository
+
+### Service Layer
+
+* TaskService
+
+### Autenticação
+
+* JwtService
+* AuthService
+* AuthController
+
+### API
+
+* TasksController com operações:
+
+  * GET
+  * GET por Id
+  * POST
+  * PUT
+  * DELETE
+
+### Configuração
+
+* Dependency Injection
+* JWT Authentication
+* Authorization
+* Swagger
+* Entity Framework Core
+
+### Infraestrutura
+
+* Dockerfile
+* Docker Compose
+* README
+* Gitignore
+
+## Organização do Wizard
+
+O instalador foi dividido em oito partes para respeitar os limites de tamanho da plataforma:
+
+1. Criação da solução e instalação de pacotes.
+2. Models, DTOs e AppDbContext.
+3. Repositories e Services.
+4. JWT, AuthService e AuthController.
+5. Program.cs e appsettings.json.
+6. TasksController (CRUD).
+7. Docker, README e .gitignore.
+8. Build, Restore e finalização.
+
+Quando unidas, essas partes formam um único script executável chamado `wizard-lite.sh`.
+
+## Evolução planejada
+
+Foi definida a criação futura de uma versão mais completa denominada **DotNet Project Wizard**, com recursos como:
+
+* Clean Architecture
+* CQRS (MediatR)
+* FluentValidation
+* AutoMapper
+* Refresh Token
+* Serilog
+* Health Checks
+* Testes unitários e de integração
+* Redis
+* RabbitMQ
+* GitHub Actions (CI/CD)
+* Docker avançado
+* Deploy em Azure e AWS
+* Distribuição como ferramenta global (`dotnet tool`)
+
+## Resultado
+
+O **DotNet Project Wizard Lite** tornou-se a base do projeto, servindo como um gerador automatizado de APIs ASP.NET Core com configuração inicial pronta para desenvolvimento. O objetivo da versão Lite é oferecer um ponto de partida simples, funcional e reutilizável, permitindo que a futura versão Full seja construída sobre uma arquitetura já consolidada.
